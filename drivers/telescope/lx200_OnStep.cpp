@@ -1981,6 +1981,13 @@ void LX200_OnStep::getBasicData()
                  && (strcmp(VersionTP[3].getText(), "OnStepX") || strcmp(VersionTP[3].getText(), "On-Step")))
         {
             LOG_INFO("OnStepX detected, setting some defaults");
+            // getBasicData() runs several times per connection: warn once.
+            if (!OnStepXDeprecationShown)
+            {
+                LOG_WARN("Using this driver with OnStepX is deprecated. Use the OnStepX driver (indi_onstepx) instead, "
+                         "or the OnStepX Controller driver (indi_onstepx_aux) for an OnStepX controller with no mount.");
+                OnStepXDeprecationShown = true;
+            }
             OSHighPrecision = true;
             OnStepMountVersion = OSV_OnStepX;
         }
@@ -5644,6 +5651,8 @@ IPState LX200_OnStep::ExecuteHomeAction(TelescopeHomeAction action)
 
 bool LX200_OnStep::Handshake()
 {
+    OnStepXDeprecationShown = false;
+
     if (checkConnection())
     {
         return true;

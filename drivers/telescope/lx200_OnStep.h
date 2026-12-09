@@ -317,6 +317,7 @@ class LX200_OnStep : public LX200Generic, public INDI::WeatherInterface, public 
         INDI::PropertyText VersionTP {4};
 
         OnStepVersion OnStepMountVersion = OSV_UNKNOWN;
+        bool OnStepXDeprecationShown = false;   // the OnStepX deprecation warning, once per connection
 
         long int OSTimeoutSeconds = 0;
         long int OSTimeoutMicroSeconds = 100000;
