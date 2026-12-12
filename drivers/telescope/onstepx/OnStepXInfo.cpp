@@ -25,7 +25,7 @@
 
 #include <cstdio>
 
-#define ONSTEPX_TAB "OnStepX"
+#define CONTROLLER_TAB "Controller"
 
 // ---------------------------------------------------------------------------
 // initProperties
@@ -40,7 +40,7 @@ void OnStepXInfo::initProperties()
     m_firmwareTP[2].fill("FIRMWARE_TIME",    "Time",    "");
     m_firmwareTP[3].fill("FIRMWARE_CONFIG",  "Config",  "");
     m_firmwareTP.fill(dev, "OSX_FIRMWARE", "Firmware Info",
-                      ONSTEPX_TAB, IP_RO, 60, IPS_IDLE);
+                      CONTROLLER_TAB, IP_RO, 60, IPS_IDLE);
 
     // --- OSX_STATUS ---
     m_statusTP[0].fill("STATUS_TRACKING",   "Tracking",   "");
@@ -55,14 +55,14 @@ void OnStepXInfo::initProperties()
     m_statusTP[9].fill("STATUS_HOMING",     "Homing",     "");
     m_statusTP[10].fill("STATUS_ERROR",     "Error",      "");
     m_statusTP.fill(dev, "OSX_STATUS", "Mount Status",
-                    ONSTEPX_TAB, IP_RO, 60, IPS_IDLE);
+                    CONTROLLER_TAB, IP_RO, 60, IPS_IDLE);
 
     // --- OSX_RETICLE ---
     m_reticleSP[0].fill("RETICLE_PLUS",  "Brighter", ISS_OFF);
     m_reticleSP[1].fill("RETICLE_MINUS", "Dimmer",   ISS_OFF);
     // Momentary buttons (ISR_ATMOST1); ISR_NOFMANY would show as tick boxes.
     m_reticleSP.fill(dev, "OSX_RETICLE", "Reticle",
-                     ONSTEPX_TAB, IP_RW, ISR_ATMOST1, 60, IPS_IDLE);
+                     CONTROLLER_TAB, IP_RW, ISR_ATMOST1, 60, IPS_IDLE);
 }
 
 // ---------------------------------------------------------------------------

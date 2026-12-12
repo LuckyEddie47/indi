@@ -407,9 +407,9 @@
            <driver name="MX-HD Telescope">indi_mxhd_telescope</driver>
            <version>1.0</version>
         </device>
-        <device label="OnStepX" manufacturer="OnStepX Project">
+        <device label="OnStepX" manufacturer="OnStep">
             <driver name="OnStepX">indi_onstepx</driver>
-            <version>0.1</version>
+            <version>1.0</version>
         </device>
     </devGroup>
     <devGroup group="Rotators">
@@ -1019,9 +1019,9 @@
             <driver name="Wake On Lan">indi_wake_on_lan</driver>
             <version>1.0</version>
         </device>
-        <device label="OnStepX Controller" manufacturer="OnStepX Project">
-            <driver name="OnStepX Controller">indi_onstepx_aux</driver>
-            <version>0.1</version>
+        <device label="OnStepX Aux" manufacturer="OnStepX">
+            <driver name="OnStepX Aux">indi_onstepx_aux</driver>
+            <version>1.0</version>
         </device>
     </devGroup>
     <devGroup group="Domes">

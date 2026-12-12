@@ -25,7 +25,7 @@
       Firmware version/date/time/config supplied from Capabilities at connect;
       no runtime commands needed.
 
-    INDI Properties ("OnStepX" tab):
+    INDI Properties ("Controller" tab):
       OSX_FIRMWARE  IP_RO  Text[4]    Version / Date / Time / Config
       OSX_STATUS    IP_RO  Text[11]   Decoded human-readable mount status
 

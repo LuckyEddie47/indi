@@ -191,6 +191,36 @@ TEST_F(TrackingTest, FlipPropertiesOnFlippingMount)
     EXPECT_TRUE(dev.getProperty("OSX_PREFERRED_PIER").isValid());
 }
 
+// The mount defines the Tracking tab before Alignment and Weather, and the flip
+// properties later with the Limits tab, so a client shows the tabs in order.
+// The settings are read once both steps are done, not before the flip
+// properties exist.
+TEST_F(TrackingTest, FlipPropertiesComeInTheSecondStep)
+{
+    TestDevice dev;
+    m_tracking.setDevice(&dev);
+    m_tracking.initProperties();
+
+    m_tracking.updateTrackingProperties(true, true);
+    EXPECT_TRUE(dev.getProperty("OSX_TRACK_COMP").isValid());
+    EXPECT_TRUE(dev.getProperty("OSX_SLEW_RATE_MAX").isValid());
+    EXPECT_FALSE(dev.getProperty("OSX_AUTO_FLIP").isValid());
+    EXPECT_FALSE(dev.getProperty("OSX_PREFERRED_PIER").isValid());
+    EXPECT_FALSE(m_fw.received(":GX95")) << "settings read before the flip properties exist";
+
+    m_tracking.updateFlipProperties(true);
+    EXPECT_TRUE(dev.getProperty("OSX_AUTO_FLIP").isValid());
+    EXPECT_TRUE(dev.getProperty("OSX_PREFERRED_PIER").isValid());
+    EXPECT_TRUE(m_fw.received(":GX95"));
+    EXPECT_TRUE(m_fw.received(":GX96"));
+
+    m_tracking.updateFlipProperties(false);
+    EXPECT_FALSE(dev.getProperty("OSX_AUTO_FLIP").isValid());
+    EXPECT_TRUE(dev.getProperty("OSX_TRACK_COMP").isValid());
+    m_tracking.updateTrackingProperties(false);
+    EXPECT_FALSE(dev.getProperty("OSX_TRACK_COMP").isValid());
+}
+
 // Compensation, auto flip, pier preference and max slew rate are in the
 // firmware's NV (MOUNT_SETTINGS, GOTO_SETTINGS): never in the INDI config.
 TEST_F(TrackingTest, SavesNothingToTheConfig)

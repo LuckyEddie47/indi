@@ -41,7 +41,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from onstepx_e2e import E2E, BAUDS  # noqa: E402
 import onstepx_safety  # noqa: E402
 
-AUX = "OnStepX Controller"
+AUX = "OnStepX Aux"
 AUX_FOC = AUX + " Focuser %d"   # child devices are named after the parent
 AUX_ROT = AUX + " Rotator"
 AUX_PWR = AUX + " Power"        # switch slots 1 and 5 -> DC channels 1-2, USB ports 1 and 3 -> 1-2

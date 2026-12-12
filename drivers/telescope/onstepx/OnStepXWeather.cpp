@@ -28,7 +28,7 @@
 
 #define WEATHER_TAB "Weather"
 #define SITE_MGMT_TAB "Site Management"   // INDI::Telescope SITE_TAB
-#define ONSTEPX_TAB   "OnStepX"           // with the firmware and status information
+#define CONTROLLER_TAB "Controller"      // with the firmware and status information
 
 // ---------------------------------------------------------------------------
 // initProperties
@@ -56,7 +56,7 @@ void OnStepXWeather::initProperties()
     // Controller information, not weather: shown whenever the firmware reports
     // it, with or without a weather sensor.
     m_mcuTempNP[0].fill("MCU_TEMPERATURE", "Temperature (C)", "%.1f", -40, 125, 0, 0);
-    m_mcuTempNP.fill(dev, "OSX_MCU_TEMP", "MCU Temp.", ONSTEPX_TAB, IP_RO, 60, IPS_IDLE);
+    m_mcuTempNP.fill(dev, "OSX_MCU_TEMP", "MCU Temp.", CONTROLLER_TAB, IP_RO, 60, IPS_IDLE);
 }
 
 // ---------------------------------------------------------------------------

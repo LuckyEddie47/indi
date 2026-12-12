@@ -88,6 +88,12 @@ void OnStepXTracking::initProperties()
 // ---------------------------------------------------------------------------
 void OnStepXTracking::updateProperties(bool connected, bool hasMeridianFlips)
 {
+    updateTrackingProperties(connected, hasMeridianFlips);
+    updateFlipProperties(connected);
+}
+
+void OnStepXTracking::updateTrackingProperties(bool connected, bool hasMeridianFlips)
+{
     if (connected)
     {
         // Auto flip and the pier preference only mean something on a mount
@@ -96,24 +102,34 @@ void OnStepXTracking::updateProperties(bool connected, bool hasMeridianFlips)
         m_dev->defineProperty(m_trackCompSP);
         m_dev->defineProperty(m_trackAxisSP);
         m_dev->defineProperty(m_freqAdjSP);
-        if (m_hasFlips)
-        {
-            m_dev->defineProperty(m_autoFlipSP);
-            m_dev->defineProperty(m_preferredPierSP);
-        }
         m_dev->defineProperty(m_slewRateMaxNP);
         m_dev->defineProperty(m_trackFreqNP);
-        readSettings();
     }
     else
     {
         m_dev->deleteProperty(m_trackCompSP);
         m_dev->deleteProperty(m_trackAxisSP);
         m_dev->deleteProperty(m_freqAdjSP);
-        m_dev->deleteProperty(m_autoFlipSP);
-        m_dev->deleteProperty(m_preferredPierSP);
         m_dev->deleteProperty(m_slewRateMaxNP);
         m_dev->deleteProperty(m_trackFreqNP);
+    }
+}
+
+void OnStepXTracking::updateFlipProperties(bool connected)
+{
+    if (connected)
+    {
+        if (m_hasFlips)
+        {
+            m_dev->defineProperty(m_autoFlipSP);
+            m_dev->defineProperty(m_preferredPierSP);
+        }
+        readSettings();
+    }
+    else
+    {
+        m_dev->deleteProperty(m_autoFlipSP);
+        m_dev->deleteProperty(m_preferredPierSP);
     }
 }
 
