@@ -132,6 +132,12 @@ class OnStepXTracking
         void initProperties();
         // hasMeridianFlips: define auto flip and the pier preference.
         void updateProperties(bool connected, bool hasMeridianFlips = true);
+        // updateProperties() in two steps, for a device that orders its tabs:
+        // the Tracking and Motion Control properties first, then auto flip and
+        // the pier preference, which are on the Limits tab.  Connecting runs
+        // readSettings() in the second step, once every property is defined.
+        void updateTrackingProperties(bool connected, bool hasMeridianFlips = true);
+        void updateFlipProperties(bool connected);
 
         // Returns true if the event was consumed.
         bool handleSwitch(const char *name, ISState *states, char *names[], int n);
@@ -158,7 +164,7 @@ class OnStepXTracking
         void syncStatus(const MountStatus &s);
 
         // Query :GX95# and :GX96# to initialise autoFlip and preferredPier
-        // after connecting (called once from updateProperties when connected).
+        // after connecting (called once from updateFlipProperties when connected).
         void readSettings();
 
     private:

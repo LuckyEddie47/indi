@@ -23,5 +23,5 @@
 // controller and their focuser, rotator and power children.  drivers.xml
 // lists indi_onstepx and indi_onstepx_aux with the same version; keep them
 // in step (onstepx_conformance.py --check-source fails if they differ).
-constexpr int ONSTEPX_VERSION_MAJOR = 0;
-constexpr int ONSTEPX_VERSION_MINOR = 1;
+constexpr int ONSTEPX_VERSION_MAJOR = 1;
+constexpr int ONSTEPX_VERSION_MINOR = 0;

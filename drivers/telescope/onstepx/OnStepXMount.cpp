@@ -192,9 +192,37 @@ bool OnStepXMount::updateProperties()
         m_driverStatus.setComm(&m_core.comm());
     }
 
-    if (m_core.caps().hasWeatherRead)
+    // Clients show the tabs in the order their first property is defined:
+    // Main Control, Connection, Options, Motion Control and Site Management
+    // (INDI::Telescope), then Tracking, Alignment, Weather, Limits, PEC, Model
+    // and Controller.  Keep that order when adding properties.
+    if (isConnected())
     {
-        if (isConnected())
+        m_site.updateProperties(true);
+
+        // Publish the site the controller is actually using.  INDI::Telescope
+        // only copies a saved location into GEOGRAPHIC_COORD at start-up and
+        // never sends it to the mount, so without this the property can show
+        // a location the controller is not using.  A client that sets the
+        // location still writes it to the controller via updateLocation().
+        double lat = 0, lon = 0, elev = 0;
+        if (m_site.readLocation(lat, lon, elev))
+        {
+            LocationNP[LOCATION_LATITUDE].setValue(lat);
+            LocationNP[LOCATION_LONGITUDE].setValue(lon);
+            LocationNP[LOCATION_ELEVATION].setValue(elev);
+            LocationNP.setState(IPS_OK);
+            LocationNP.apply();
+            updateObserverLocation(lat, lon, elev);
+        }
+
+        m_tracking.updateTrackingProperties(true, m_core.caps().hasMeridianFlips);
+        syncTrackModeFromFirmware();
+
+        const MountType mt = m_core.caps().mountType;
+        m_alignment.updateProperties(true, mt == MountType::GEM || mt == MountType::FORK);
+
+        if (m_core.caps().hasWeatherRead)
         {
             // addParameter() is deferred to here because hasWeatherRead is
             // not known until Handshake()/probeController().
@@ -218,41 +246,25 @@ bool OnStepXMount::updateProperties()
             UpdatePeriodNP[0].setValue(0);
             UpdatePeriodNP.apply();
         }
-        else
-        {
-            WI::updateProperties();   // disconnect path — deletes WI properties
-        }
-    }
-    if (isConnected())
-    {
-        m_site.updateProperties(true);
-
-        // Publish the site the controller is actually using.  INDI::Telescope
-        // only copies a saved location into GEOGRAPHIC_COORD at start-up and
-        // never sends it to the mount, so without this the property can show
-        // a location the controller is not using.  A client that sets the
-        // location still writes it to the controller via updateLocation().
-        double lat = 0, lon = 0, elev = 0;
-        if (m_site.readLocation(lat, lon, elev))
-        {
-            LocationNP[LOCATION_LATITUDE].setValue(lat);
-            LocationNP[LOCATION_LONGITUDE].setValue(lon);
-            LocationNP[LOCATION_ELEVATION].setValue(elev);
-            LocationNP.setState(IPS_OK);
-            LocationNP.apply();
-            updateObserverLocation(lat, lon, elev);
-        }
         // Manual weather values and DUT1 are always offered: without a sensor
         // the readings are "nan" until the manual values are set.
         m_weather.updateProperties(true);
+
         m_limits.updateProperties(true, m_core.caps().hasHomeSense, m_core.caps().mountType == MountType::GEM);
-        m_tracking.updateProperties(true, m_core.caps().hasMeridianFlips);
-        syncTrackModeFromFirmware();
+        m_tracking.updateFlipProperties(true);
         m_meridian.updateProperties(true, m_core.caps().hasMeridianFlips);
         m_guide.updateProperties(true);
+
+        if (m_core.caps().hasPec)
+            m_pec.updateProperties(true);
+
+        m_modelBuilder.updateProperties(true);
+
         m_info.updateProperties(true, m_core.caps());
         m_weather.updateMcuTemp(true, m_core.caps().hasMcuTemp);   // below firmware and status
         m_info.updateReticle(true);
+        m_driverStatus.discoverAndDefine(m_core.caps().driverStatusMask);
+
         createFocusers();
 
         OnStepXRotatorDevice::connectChild(m_rotatorDev, m_core.caps().hasRotator, m_core.caps().hasDerotator,
@@ -260,15 +272,6 @@ bool OnStepXMount::updateProperties()
 
         OnStepXPowerDevice::connectChild(m_powerDev, m_core.caps().featureMask, m_core.caps().portMask,
                                          &m_core.comm(), getDeviceName());
-
-        m_driverStatus.discoverAndDefine(m_core.caps().driverStatusMask);
-
-        if (m_core.caps().hasPec)
-            m_pec.updateProperties(true);
-
-        const MountType mt = m_core.caps().mountType;
-        m_alignment.updateProperties(true, mt == MountType::GEM || mt == MountType::FORK);
-        m_modelBuilder.updateProperties(true);
 
         // Put back a model left suspended by a session the driver could not
         // finish (crash or kill).  The two enums list the same mount types.
@@ -292,6 +295,8 @@ bool OnStepXMount::updateProperties()
         m_site.updateProperties(false);
 
         m_weather.updateProperties(false);
+        if (m_core.caps().hasWeatherRead)
+            WI::updateProperties();   // deletes the WeatherInterface properties
 
         if (m_core.caps().hasPec)
             m_pec.updateProperties(false);

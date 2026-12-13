@@ -36,7 +36,7 @@
     temperature pre-warning as a warning, and their clearing as info.  Open
     load is shown but not logged: an idle or unplugged motor can report it.
 
-    INDI Properties ("OnStepX" tab, only when at least one axis reports):
+    INDI Properties ("Controller" tab, only when at least one axis reports):
       OSX_DRIVER_STATUS  IP_RO  Text[one per reporting axis]  "OK", or the
                          conditions reported; Alert while any axis has a fault.
 */

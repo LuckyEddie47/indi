@@ -46,7 +46,7 @@ OnStepXAux::OnStepXAux() : INDI::WeatherInterface(this)
 
 const char *OnStepXAux::getDefaultName()
 {
-    return "OnStepX Controller";
+    return "OnStepX Aux";
 }
 
 bool OnStepXAux::initProperties()
@@ -64,7 +64,7 @@ bool OnStepXAux::initProperties()
     m_firmwareTP[2].fill("FIRMWARE_TIME",    "Time",    "");
     m_firmwareTP[3].fill("FIRMWARE_CONFIG",  "Config",  "");
     m_firmwareTP.fill(getDeviceName(), "OSX_FIRMWARE", "Firmware Info",
-                      "OnStepX", IP_RO, 60, IPS_IDLE);
+                      "Controller", IP_RO, 60, IPS_IDLE);
 
     m_serialConnection = new Connection::Serial(this);
     m_serialConnection->registerHandshake([&]()

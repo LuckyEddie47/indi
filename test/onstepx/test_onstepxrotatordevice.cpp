@@ -97,8 +97,8 @@ TEST_F(RotatorDeviceTest, NamedAfterParentAndIsARotator)
     EXPECT_TRUE(m_child->getDriverInterface() & INDI::BaseDevice::ROTATOR_INTERFACE);
     EXPECT_TRUE(m_child->isConnected());
 
-    OnStepXRotatorDevice aux("OnStepX Controller");
-    EXPECT_STREQ(aux.getDeviceName(), "OnStepX Controller Rotator");
+    OnStepXRotatorDevice aux("OnStepX Aux");
+    EXPECT_STREQ(aux.getDeviceName(), "OnStepX Aux Rotator");
 }
 
 // Without RI::SetCapability these are never defined.

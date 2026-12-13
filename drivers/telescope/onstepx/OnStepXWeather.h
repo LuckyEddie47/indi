@@ -44,7 +44,7 @@
       OSX_DUT1             IP_RW  Number[1]  UT1-UTC correction (seconds)
                                              (Site Management tab, next to UTC)
       OSX_MCU_TEMP         IP_RO  Number[1]  MCU temperature, deg C (:GX9F#; hasMcuTemp only)
-                                             (OnStepX tab, below firmware and status)
+                                             (Controller tab, below firmware and status)
 */
 
 #pragma once
@@ -93,7 +93,7 @@ class OnStepXWeather
         // Caller must apply results via WeatherInterface::setParameterValue().
         SensorData readSensors();
 
-        // OSX_MCU_TEMP (OnStepX tab).  The device calls updateMcuTemp() right
+        // OSX_MCU_TEMP (Controller tab).  The device calls updateMcuTemp() right
         // after defining its firmware/status properties, so it shows below them.
         void updateMcuTemp(bool connected, bool hasMcuTemp);
         void pollMcuTemp();

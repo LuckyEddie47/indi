@@ -1,5 +1,5 @@
 /*
-    OnStepX Controller INDI Driver — entry point
+    OnStepX Aux INDI Driver — entry point
     Copyright (C) 2026 Ed Lee
 
     This library is free software; you can redistribute it and/or

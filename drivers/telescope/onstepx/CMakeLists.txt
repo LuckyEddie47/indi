@@ -32,7 +32,7 @@ target_link_libraries(indi_onstepx indidriver)
 
 install(TARGETS indi_onstepx RUNTIME DESTINATION bin)
 
-# ########## OnStepX Controller (auxiliary, no mount) ##########
+# ########## OnStepX Aux (auxiliary, no mount) ##########
 add_executable(indi_onstepx_aux
     main_aux.cpp
     OnStepXAuxFeatures.cpp

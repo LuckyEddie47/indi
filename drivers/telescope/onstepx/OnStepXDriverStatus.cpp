@@ -25,7 +25,7 @@
 #include <cstdio>
 #include <cstring>
 
-#define ONSTEPX_TAB "OnStepX"
+#define CONTROLLER_TAB "Controller"
 
 // ---------------------------------------------------------------------------
 // discoverAndDefine
@@ -47,7 +47,7 @@ void OnStepXDriverStatus::discoverAndDefine(uint16_t mask)
         m_statusTP[i].fill(name, axisName(m_axes[i].number), "");
     }
     m_statusTP.fill(m_dev ? m_dev->getDeviceName() : "", "OSX_DRIVER_STATUS", "Motor Drivers",
-                    ONSTEPX_TAB, IP_RO, 60, IPS_IDLE);
+                    CONTROLLER_TAB, IP_RO, 60, IPS_IDLE);
     if (m_dev)
         m_dev->defineProperty(m_statusTP);
     m_defined = true;
